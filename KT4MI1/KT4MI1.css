@@ -1,0 +1,531 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ===== ШАПКА (HEADER) ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #fff;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header_logo {
+    font-size: 28px;
+    font-weight: 800;
+    color: #2c3e50;
+    text-decoration: none;
+    letter-spacing: -0.5px;
+    transition: color 0.3s ease;
+}
+
+.header_logo:hover {
+    color: #3498db;
+}
+
+.header_links {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.header_link1, .header_link2 {
+    text-decoration: none;
+    color: #34495e;
+    font-weight: 600;
+    font-size: 17px;
+    position: relative;
+    padding: 8px 0;
+    transition: color 0.3s ease;
+}
+
+.header_link1:hover, .header_link2:hover {
+    color: #2980b9;
+}
+
+.header_link1::after, .header_link2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: #3498db;
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.header_link1:hover::after, .header_link2:hover::after {
+    width: 100%;
+}
+
+/* ===== О КОМПАНИИ (ABOUT COMPANY) ===== */
+.about_company {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 80px 40px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.about_company_title {
+    font-size: 48px;
+    color: #2c3e50;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    font-weight: 800;
+    max-width: 900px;
+}
+
+.about_company_text {
+    font-size: 19px;
+    color: #555;
+    max-width: 800px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.about_company_span {
+    font-size: 15px;
+    color: #7f8c8d;
+    margin-top: 10px;
+}
+
+.about_company_span a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 5px;
+    transition: color 0.3s;
+}
+
+.about_company_span a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* ===== КАРТОЧКИ (CARD COMPANY) ===== */
+.card_company {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 1600px;
+    padding: 40px;
+    width: 100%;
+}
+
+.card_company img {
+    width: 100%;
+    height: auto;
+    max-width: 500px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    object-fit: cover;
+    aspect-ratio: 4/3;
+}
+
+.card_company img:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== ПОДВАЛ (FOOTER) ===== */
+.footer {
+    margin-top: auto;
+    text-align: center;
+    padding: 50px 20px 40px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #eaeaea;
+    width: 100%;
+}
+
+.Information {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.inform_link {
+    font-size: 14px;
+    color: #7f8c8d;
+    display: block;
+    margin-top: 20px;
+}
+
+.inform_link a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.inform_link a:hover {
+    color: #2980b9;
+    text-decoration: underline;
+}
+
+/* ===== МЕДИАЗАПРОСЫ ДЛЯ НОУТБУКОВ (1024px - 1440px) ===== */
+@media (max-width: 1440px) {
+    .about_company {
+        padding: 70px 40px 50px;
+    }
+    
+    .about_company_title {
+        font-size: 42px;
+        max-width: 850px;
+    }
+    
+    .card_company {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 22px;
+        padding: 35px;
+    }
+}
+
+@media (max-width: 1200px) {
+    .header {
+        padding: 18px 35px;
+    }
+    
+    .about_company {
+        padding: 60px 35px 45px;
+    }
+    
+    .about_company_title {
+        font-size: 38px;
+        max-width: 800px;
+    }
+    
+    .about_company_text {
+        font-size: 18px;
+        max-width: 750px;
+    }
+    
+    .card_company {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+        padding: 30px;
+    }
+}
+
+/* ===== МЕДИАЗАПРОСЫ ДЛЯ ПЛАНШЕТОВ (768px - 1024px) ===== */
+@media (max-width: 1024px) {
+    .header {
+        padding: 16px 30px;
+    }
+    
+    .header_logo {
+        font-size: 24px;
+    }
+    
+    .header_links {
+        gap: 25px;
+    }
+    
+    .header_link1, .header_link2 {
+        font-size: 16px;
+    }
+    
+    .about_company {
+        padding: 50px 30px 40px;
+        gap: 25px;
+    }
+    
+    .about_company_title {
+        font-size: 34px;
+        max-width: 700px;
+    }
+    
+    .about_company_text {
+        font-size: 17px;
+        max-width: 650px;
+    }
+    
+    .card_company {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 18px;
+        padding: 25px;
+    }
+    
+    .card_company img:hover {
+        transform: translateY(-8px) scale(1.02);
+    }
+    
+    .footer {
+        padding: 40px 20px 35px;
+    }
+    
+    .Information {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 850px) {
+    .card_company {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        padding: 20px;
+    }
+}
+
+/* ===== МЕДИАЗАПРОСЫ ДЛЯ ТЕЛЕФОНОВ (до 768px) ===== */
+@media (max-width: 768px) {
+    .header {
+        padding: 14px 20px;
+        flex-direction: column;
+        gap: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    
+    .header_logo {
+        font-size: 26px;
+        text-align: center;
+    }
+    
+    .header_links {
+        gap: 20px;
+        justify-content: center;
+        width: 100%;
+    }
+    
+    .header_link1, .header_link2 {
+        font-size: 16px;
+        padding: 5px 0;
+    }
+    
+    .about_company {
+        padding: 40px 20px 35px;
+        gap: 20px;
+    }
+    
+    .about_company_title {
+        font-size: 30px;
+        padding: 0 10px;
+    }
+    
+    .about_company_text {
+        font-size: 16px;
+        padding: 0 15px;
+    }
+    
+    .about_company_span {
+        font-size: 14px;
+    }
+    
+    .card_company {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        padding: 20px 15px;
+    }
+    
+    .card_company img {
+        border-radius: 10px;
+        aspect-ratio: 1/1;
+    }
+    
+    .card_company img:hover {
+        transform: translateY(-5px) scale(1.01);
+    }
+    
+    .footer {
+        padding: 35px 15px 30px;
+    }
+    
+    .Information {
+        font-size: 15px;
+        padding: 0 10px;
+    }
+    
+    .inform_link {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    .card_company {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        padding: 20px;
+    }
+    
+    .header_links {
+        gap: 15px;
+    }
+    
+    .header_link1, .header_link2 {
+        font-size: 15px;
+    }
+    
+    .about_company_title {
+        font-size: 26px;
+    }
+    
+    .about_company_text {
+        font-size: 15px;
+    }
+}
+
+/* ===== МЕДИАЗАПРОСЫ ДЛЯ МАЛЕНЬКИХ ТЕЛЕФОНОВ (до 480px) ===== */
+@media (max-width: 480px) {
+    .header {
+        padding: 12px 15px;
+        gap: 12px;
+    }
+    
+    .header_logo {
+        font-size: 22px;
+    }
+    
+    .header_links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .header_link1, .header_link2 {
+        font-size: 14px;
+        padding: 4px 8px;
+        background-color: #f5f7fa;
+        border-radius: 6px;
+        transition: all 0.3s;
+    }
+    
+    .header_link1:hover, .header_link2:hover {
+        background-color: #e8f4fc;
+    }
+    
+    .header_link1::after, .header_link2::after {
+        display: none;
+    }
+    
+    .about_company {
+        padding: 35px 15px 30px;
+        gap: 18px;
+    }
+    
+    .about_company_title {
+        font-size: 22px;
+    }
+    
+    .about_company_text {
+        font-size: 14px;
+        padding: 0;
+    }
+    
+    .about_company_span {
+        font-size: 13px;
+    }
+    
+    .card_company {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px 15px;
+    }
+    
+    .card_company img {
+        max-width: 100%;
+        border-radius: 8px;
+        aspect-ratio: 16/9;
+    }
+    
+    .footer {
+        padding: 30px 10px 25px;
+    }
+    
+    .Information {
+        font-size: 14px;
+    }
+    
+    .inform_link {
+        font-size: 12px;
+    }
+}
+
+/* ===== МЕДИАЗАПРОСЫ ДЛЯ ОЧЕНЬ МАЛЕНЬКИХ ЭКРАНОВ (до 360px) ===== */
+@media (max-width: 360px) {
+    .header {
+        padding: 10px 12px;
+    }
+    
+    .header_logo {
+        font-size: 20px;
+    }
+    
+    .header_links {
+        gap: 10px;
+    }
+    
+    .header_link1, .header_link2 {
+        font-size: 13px;
+        padding: 4px 6px;
+    }
+    
+    .about_company_title {
+        font-size: 20px;
+    }
+    
+    .about_company_text {
+        font-size: 13px;
+    }
+    
+    .card_company {
+        gap: 12px;
+        padding: 15px 10px;
+    }
+    
+    .footer {
+        padding: 25px 8px 20px;
+    }
+}
+
+/* ===== ДЛЯ ГОРИЗОНТАЛЬНОЙ ОРИЕНТАЦИИ НА ТЕЛЕФОНАХ ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+    .header {
+        padding: 10px 20px;
+    }
+    
+    .about_company {
+        padding: 30px 20px 25px;
+    }
+    
+    .about_company_title {
+        font-size: 24px;
+    }
+    
+    .card_company {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding: 20px;
+    }
+    
+    .card_company img {
+        aspect-ratio: 4/3;
+    }
+}
